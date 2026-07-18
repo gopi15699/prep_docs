@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deloitte Interview Prep — Gopinath</title>
+<style>
+  :root{
+    --ink:#0e1420; --panel:#161e2e; --panel2:#1c2638; --line:#2a3650;
+    --text:#dce4f2; --dim:#8494ae; --amber:#ffb454; --green:#7fd88f; --code-bg:#0a0f1a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font:16px/1.65 -apple-system,'Segoe UI',Roboto,sans-serif}
+  code,pre{font-family:'SF Mono',Consolas,'Courier New',monospace}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(14,20,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  header h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+  header h1 span{color:var(--amber)}
+  .countdown{font-size:13px;color:var(--dim)}
+  .countdown b{color:var(--green)}
+  #progress{font-size:13px;color:var(--dim);white-space:nowrap}
+  #progress b{color:var(--amber);font-size:15px}
+
+  nav{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:57px;z-index:40;-webkit-overflow-scrolling:touch}
+  nav a{flex:none;font-size:13px;color:var(--dim);text-decoration:none;padding:6px 14px;border:1px solid var(--line);border-radius:20px;transition:.15s}
+  nav a:hover,nav a:focus-visible{color:var(--amber);border-color:var(--amber)}
+
+  main{max-width:860px;margin:0 auto;padding:28px 20px 120px}
+  section{margin-bottom:48px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;border-bottom:2px solid var(--amber);padding-bottom:8px}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .tag{font-size:12px;color:var(--ink);background:var(--amber);border-radius:4px;padding:2px 8px;font-weight:700}
+  .sec-note{font-size:13px;color:var(--dim);margin-bottom:18px}
+
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  details[open]{border-color:#3a4a6a}
+  summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;list-style:none;user-select:none}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{background:var(--panel2)}
+  summary .chk{flex:none;width:20px;height:20px;border:2px solid var(--dim);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:transparent;transition:.15s}
+  details.done summary .chk{background:var(--green);border-color:var(--green);color:var(--ink)}
+  details.done summary{color:var(--dim)}
+  summary .must{margin-left:auto;flex:none;font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--ink);background:var(--amber);padding:2px 7px;border-radius:3px}
+  .body{padding:0 16px 16px;border-top:1px solid var(--line)}
+  .body p{margin:12px 0;color:var(--text)}
+  .body .say{background:var(--panel2);border-left:3px solid var(--amber);padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+  .body .say em{color:var(--amber);font-style:normal;font-weight:700;font-size:12px;display:block;margin-bottom:4px;letter-spacing:.5px}
+  pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.55;margin:12px 0;color:#c8d4e8}
+  .body ul{margin:10px 0 10px 22px}
+  .body li{margin:5px 0}
+  .body b{color:var(--amber)}
+
+  .checklist{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:15px}
+  .checklist input{margin-top:4px;accent-color:var(--green)}
+
+  .plan{display:grid;gap:10px}
+  .plan .day{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .plan .day b{color:var(--green)}
+
+  footer{text-align:center;padding:30px 20px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+  footer b{color:var(--amber)}
+
+  @media(max-width:600px){
+    header h1{font-size:15px}
+    main{padding:20px 14px 100px}
+    .sec-head h2{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Deloitte Prep — <span>Gopinath</span></h1>
+  <div class="countdown">Interview: <b>Mon 20 Jul, 10:40 AM</b> · Zoom · Pwd 884506</div>
+  <div id="progress"><b>0</b> / <span id="total">0</span> studied</div>
+</header>
+
+<nav>
+  <a href="#resume">1 · Resume Answers</a>
+  <a href="#js">2 · JavaScript</a>
+  <a href="#react">3 · React</a>
+  <a href="#next">4 · Next.js</a>
+  <a href="#rn">5 · React Native</a>
+  <a href="#ts">6 · TypeScript</a>
+  <a href="#node">7 · Node/API</a>
+  <a href="#code">8 · Coding</a>
+  <a href="#agile">9 · Agile</a>
+  <a href="#day">10 · Interview Day</a>
+</nav>
+
+<main>
+
+<!-- ============ PART 1 ============ -->
+<section id="resume">
+  <div class="sec-head"><h2>Part 1 — Your Resume Answers</h2><span class="tag">MEMORIZE</span></div>
+  <p class="sec-note">Tap a question to open. Tap the checkbox when you can say it out loud without reading.</p>
+
+  <details><summary><span class="chk">✓</span>Tell me about yourself<span class="must">MUST KNOW</span></summary><div class="body">
+    <div class="say"><em>SAY THIS (under 90 seconds)</em>
+    I am Gopinath Natarajan, a Senior Frontend Engineer with 5 years of experience specialising in React, Next.js, TypeScript, and Node.js. I am currently at Eligarf Technologies as a Senior Full Stack Engineer, where I have built and shipped production SaaS platforms serving millions of users.
+    <br><br>My key projects include a Family Tree SaaS platform with hierarchical visualisation for millions of records, and an Astrology platform with real-time WebSocket chat, Razorpay payment integration, and microservices using Redis and AWS Lambda.
+    <br><br>Beyond my day job I have published 3 NPM packages, including an API monitoring SDK and a browser fingerprinting library.
+    <br><br>I am now looking to bring this experience to Deloitte, work on enterprise-scale projects with larger teams, and keep growing as an engineer.</div>
+    <p>Practice out loud 5 times. This sets the tone of the whole interview.</p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>What do you do at Eligarf?</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    I own end-to-end delivery across two products. First, a Family Tree SaaS platform — I built the React frontend with optimised rendering for hierarchical visualisation of millions of records, plus the Node.js Express REST APIs with MongoDB.
+    <br><br>Second, an Astrology SaaS platform I designed and shipped end-to-end — real-time WebSocket chat, Razorpay payments, automated PDF reports, and microservices with Redis caching on AWS Lambda. I also configured our Docker CI/CD pipelines and lead code reviews.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Biggest technical challenge you solved<span class="must">MUST KNOW</span></summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    The genealogy search feature. We needed to query billions of records with sub-second response times. I solved it in three steps — proper MongoDB indexing on search fields, Redis caching for frequent queries, and restructuring the API response to send only minimal required data. We achieved consistent sub-second responses in production.</div>
+    <p>Always end with the <b>result</b> — sub-second in production.</p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Tell me about iMeUsWe</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    iMeUsWe is a social platform for families — I built it end-to-end using React.js and Next.js with a Node.js backend. I owned component architecture, Redux state management, and routing. I also designed RESTful genealogy search APIs and built admin dashboards with role-based access control using PostgreSQL.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Tell me about EzeeShipping (first job)</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    EzeeShipping was my first role — Angular-based logistics applications covering shipment creation, booking, invoicing and container tracking, with responsive layouts and REST API integrations with third-party logistics providers. It gave me strong frontend and API fundamentals.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Your NPM packages (your differentiator)</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    I have published 3 NPM packages. First, api-insight-sdk — a full-stack API monitoring platform: Express TypeScript backend with error grouping and alerts, Next.js React dashboard with Redux Toolkit and Tailwind, JWT and Google OAuth, rate limiting. Developers add it with 2 lines of middleware.
+    <br><br>Second, device-signal-kit — a zero-dependency TypeScript browser fingerprinting and bot detection library using Canvas, WebGL and AudioContext signals, with 90 Vitest tests and GitHub Actions CI.
+    <br><br>Third, env-validator — a TypeScript-native schema-based environment variable validator for Node.js.</div>
+    <p>Almost no candidate has published packages. <b>Mention this proudly.</b></p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Why are you leaving Eligarf?</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    I have grown a lot at Eligarf and I am grateful for the ownership I was given. However, I am now looking for a larger platform with enterprise-scale projects, bigger engineering teams to learn from, and more structured growth. Deloitte offers exactly that scale and diversity of client work.</div>
+    <p><b>NEVER</b> mention: salary problems, no appraisal, financial issues, or anything negative about Eligarf.</p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Why Deloitte?</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    Three reasons. First, the scale — enterprise clients mean problems at a magnitude I have not experienced yet. Second, this role is Next.js-focused full stack work, which is exactly my strongest skill set. Third, Deloitte's structured engineering culture — code reviews, testing standards, Agile delivery — matches how I like to work.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Notice period? (they WILL ask)</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    My notice period is 90 days as per policy. However, I am fully committed to joining as early as possible and open to discussing a buyout or negotiating an early release once I have an offer.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Salary expectation</summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    My current CTC is 7.25 lakhs. Based on my 5 years of experience and market rate for this role, my expectation is 16 lakhs. I am open to discussing based on the overall opportunity.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Questions YOU ask them (always ask 1-2)</summary><div class="body">
+    <ul>
+      <li>What does a typical project look like for a Managed Services Engineer II on the DFO&amp;I team?</li>
+      <li>What is the tech stack beyond Next.js — what backend and cloud technologies would I work with?</li>
+      <li>How is the team structured and what does growth look like in this role?</li>
+    </ul>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Multi-currency subscription feature (RECENT WORK)<span class="must">STRONG</span></summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    Recently I built a multi-currency subscription feature for our international users. It handles two payment flows — subscriptions through Razorpay gateway, and consultations through PayU gateway using PayU HexaWallet.
+    <br><br>The challenge was handling currency conversion, recurring billing across currencies, and keeping the two gateway integrations consistent — different webhook formats, different failure modes, different settlement flows. I designed a unified payment abstraction layer so the rest of the application does not care which gateway processed the payment.</div>
+    <p>If they ask about payment security: mention webhook signature verification, idempotency keys for retries, and never storing card data — gateway tokenisation only.</p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>In-house wallet you are building NOW<span class="must">STRONG</span></summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    Currently I am migrating our wallet from PayU wallet to an in-house wallet system — essentially building bank-grade money handling inside our platform. The security aspects I am handling include: transaction ledger with double-entry accounting so every credit has a matching debit, idempotent transaction APIs to prevent double-spending on retries, balance consistency using database transactions and row-level locking, audit logging for every money movement, and encryption of sensitive data at rest.</div>
+    <p>This answer shows enterprise-grade thinking — exactly what Deloitte client work needs. Use it when asked about your current work or system design.</p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>How you use AI in development (FRAME IT RIGHT)<span class="must">STRONG</span></summary><div class="body">
+    <div class="say"><em>SAY THIS</em>
+    I practice spec-driven AI-assisted development. For the multi-currency feature, I wrote a detailed agent specification first — the requirements, edge cases, and quality standards — then used an AI coding agent to execute task by task while I reviewed each step. Quality was high enough that QA struggled to find bugs.
+    <br><br>I also built a second agent whose only job is code review of the generated code, and I published an MCP server so other developers on my team can connect the same workflow to their tools — new features need less documentation because the MCP carries the context.
+    <br><br>My view is that AI raises the floor on code quality, but the engineer still owns the architecture, the spec, the review, and the judgment. That is where I focus my effort.</div>
+    <p><b>Key framing:</b> YOU write specs, YOU review, YOU architect — AI executes. This shows leadership, not dependence. Deloitte values AI-fluent engineers highly in 2026.</p>
+    <p><b>Never say:</b> "AI does my work" or "I forgot how to code because of AI." Say: "I direct AI with specs and review everything it produces."</p>
+  </div></details>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section id="js">
+  <div class="sec-head"><h2>Part 2 — JavaScript</h2></div>
+
+  <details><summary><span class="chk">✓</span>What is a closure?</summary><div class="body">
+    <div class="say"><em>SAY</em>A closure is when a function remembers variables from its outer scope even after the outer function has finished executing. I use closures for data privacy and patterns like debounce.</div>
+<pre>function counter() {
+  let count = 0;
+  return function() {
+    count++;
+    return count;
+  }
+}
+const increment = counter();
+increment(); // 1
+increment(); // 2 — count is remembered</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>var vs let vs const</summary><div class="body">
+    <div class="say"><em>SAY</em>var is function-scoped and hoisted. let and const are block-scoped. const cannot be reassigned, but object properties inside const can change. I use const by default, let when reassigning, never var.</div>
+<pre>const user = { name: 'Gopi' };
+user.name = 'Gopinath'; // allowed
+user = {};              // ERROR</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>What is hoisting?</summary><div class="body">
+    <div class="say"><em>SAY</em>Declarations move to the top of scope before execution. var hoists as undefined. let/const hoist into the temporal dead zone. Function declarations hoist fully.</div>
+<pre>console.log(a); // undefined
+var a = 5;
+console.log(b); // ReferenceError (TDZ)
+let b = 5;
+greet();        // works — fully hoisted
+function greet(){ console.log('Hi'); }</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Event loop<span class="must">COMMON</span></summary><div class="body">
+    <div class="say"><em>SAY</em>JavaScript is single-threaded. Sync code runs on the call stack; async callbacks go to queues. When the stack is empty, the event loop pushes callbacks in. Microtasks (promises) run before macrotasks (setTimeout).</div>
+<pre>console.log('1');
+setTimeout(() => console.log('2'), 0);
+Promise.resolve().then(() => console.log('3'));
+console.log('4');
+// Output: 1, 4, 3, 2</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Promises &amp; async/await</summary><div class="body">
+    <div class="say"><em>SAY</em>A Promise is a future value — pending, fulfilled or rejected. Async/await makes promise code read synchronously with try/catch for errors. Promise.all runs calls in parallel.</div>
+<pre>async function getUser() {
+  try {
+    const res = await fetch('/api/user');
+    if (!res.ok) throw new Error('Failed');
+    return await res.json();
+  } catch (err) { console.error(err); }
+}
+
+const [users, posts] = await Promise.all([
+  fetch('/api/users').then(r => r.json()),
+  fetch('/api/posts').then(r => r.json())
+]);</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>== vs ===</summary><div class="body">
+    <div class="say"><em>SAY</em>Double equals coerces types. Triple equals checks value AND type. Always use triple equals.</div>
+<pre>0 == '0'   // true
+0 === '0'  // false
+null == undefined  // true
+null === undefined // false</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Arrow functions &amp; 'this'</summary><div class="body">
+    <div class="say"><em>SAY</em>Arrow functions have no own 'this' — they inherit it from the enclosing scope. Perfect for callbacks and React handlers. Regular function 'this' depends on how it's called; bind/call/apply set it explicitly.</div>
+<pre>const obj = {
+  name: 'Gopi',
+  regular() { console.log(this.name); }, // 'Gopi'
+  arrow: () => console.log(this.name)    // undefined
+};</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Destructuring, spread, rest</summary><div class="body">
+<pre>const { name, age = 25 } = user;   // destructure + default
+const [first, ...others] = items;  // array + rest
+const merged = { ...obj1, ...obj2 }; // spread
+function sum(...nums) {            // rest collects args
+  return nums.reduce((a,b) => a+b, 0);
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>map / filter / reduce / find</summary><div class="body">
+<pre>const nums = [1,2,3,4,5];
+nums.map(n => n*2);            // [2,4,6,8,10]
+nums.filter(n => n%2===0);     // [2,4]
+nums.reduce((acc,n)=>acc+n,0); // 15
+nums.find(n => n > 3);         // 4
+nums.some(n => n > 4);         // true
+nums.every(n => n > 0);        // true</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Debounce vs throttle<span class="must">COMMON</span></summary><div class="body">
+    <div class="say"><em>SAY</em>Debounce waits until the user stops triggering — used in search inputs. Throttle limits to once per interval — used in scroll handlers.</div>
+<pre>function debounce(fn, delay) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+const handleSearch = debounce(q => fetchResults(q), 500);</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Shallow vs deep copy</summary><div class="body">
+<pre>const shallow = { ...original };          // nested still shared
+const deep = structuredClone(original);   // fully independent
+const old = JSON.parse(JSON.stringify(o)); // loses functions/dates</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Optional chaining &amp; nullish coalescing</summary><div class="body">
+<pre>const city = user?.address?.city; // safe access
+const name = user.name ?? 'Guest'; // default only if null/undefined
+0 ?? 10  // 0   (0 is not null)
+0 || 10  // 10  (0 is falsy) — key difference!</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section id="react">
+  <div class="sec-head"><h2>Part 3 — React</h2></div>
+
+  <details><summary><span class="chk">✓</span>State vs props</summary><div class="body">
+    <div class="say"><em>SAY</em>Props are read-only data passed from parent to child. State is internal mutable data owned by the component. Either changing triggers a re-render. Props flow down, events flow up.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>All hooks you use<span class="must">MUST KNOW</span></summary><div class="body">
+<pre>// useState
+const [count, setCount] = useState(0);
+setCount(prev => prev + 1); // functional update
+
+// useEffect — [] once | [dep] on change | none = every render
+useEffect(() => {
+  fetchData();
+  return () => cleanup(); // on unmount
+}, [dependency]);
+
+// useCallback — memoize function reference
+const handleClick = useCallback(() => submit(id), [id]);
+
+// useMemo — memoize computed value
+const total = useMemo(() =>
+  items.reduce((s,i) => s+i.price, 0), [items]);
+
+// useRef — DOM access / persist without re-render
+const inputRef = useRef(null);
+inputRef.current?.focus();
+
+// useContext
+const { theme } = useContext(ThemeContext);</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>useCallback vs useMemo</summary><div class="body">
+    <div class="say"><em>SAY</em>useCallback memoizes a FUNCTION reference; useMemo memoizes a computed VALUE. useCallback for handlers passed to memoized children; useMemo for expensive calculations.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Virtual DOM &amp; reconciliation</summary><div class="body">
+    <div class="say"><em>SAY</em>Virtual DOM is a lightweight JS copy of the real DOM. On state change React diffs the new tree against the old and updates only changed nodes — that diffing is reconciliation. Keys give list items stable identity during it.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Why keys in lists?</summary><div class="body">
+    <div class="say"><em>SAY</em>Keys let React track which items changed. Never use array index when the list can reorder — use a stable unique id.</div>
+<pre>{users.map(u => &lt;UserCard key={u.id} user={u} /&gt;)}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Prop drilling &amp; solutions</summary><div class="body">
+    <div class="say"><em>SAY</em>Prop drilling is passing props through components that don't need them. Solutions: Context API for low-frequency global data like theme/auth, Redux for complex frequent state, and composition.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Context API usage</summary><div class="body">
+<pre>const AuthContext = createContext(null);
+
+function App() {
+  const [user, setUser] = useState(null);
+  return (
+    &lt;AuthContext.Provider value={{ user, setUser }}&gt;
+      &lt;Dashboard /&gt;
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+
+function Profile() {
+  const { user } = useContext(AuthContext);
+  return &lt;h1&gt;{user?.name}&lt;/h1&gt;;
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Redux — when over Context?</summary><div class="body">
+    <div class="say"><em>SAY</em>Context suits low-frequency updates. Redux suits complex frequently-changing state shared across many components, plus devtools and middleware. I use Redux Toolkit to cut boilerplate.</div>
+<pre>const counterSlice = createSlice({
+  name: 'counter',
+  initialState: { value: 0 },
+  reducers: {
+    increment: s => { s.value += 1 },
+    addBy: (s, a) => { s.value += a.payload }
+  }
+});
+const value = useSelector(s => s.counter.value);
+dispatch(increment());</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>React.memo</summary><div class="body">
+<pre>const ExpensiveList = React.memo(({ items, onSelect }) => (
+  items.map(i => &lt;Item key={i.id} {...i} onClick={onSelect} /&gt;)
+));
+// onSelect must be useCallback-wrapped in parent or memo is useless</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Performance optimization<span class="must">COMMON</span></summary><div class="body">
+    <ul>
+      <li>React.memo for pure components</li>
+      <li>useMemo for expensive calculations</li>
+      <li>useCallback for stable function refs</li>
+      <li>Code splitting — React.lazy + Suspense</li>
+      <li>Virtualization for long lists (react-window)</li>
+      <li>Proper keys; avoid inline object/array props; debounce inputs</li>
+    </ul>
+<pre>const Dashboard = React.lazy(() => import('./Dashboard'));
+&lt;Suspense fallback={&lt;Spinner /&gt;}&gt;&lt;Dashboard /&gt;&lt;/Suspense&gt;</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Controlled vs uncontrolled</summary><div class="body">
+<pre>// Controlled — React state owns value
+const [email, setEmail] = useState('');
+&lt;input value={email} onChange={e => setEmail(e.target.value)} /&gt;
+
+// Uncontrolled — DOM owns value
+const ref = useRef();
+&lt;input ref={ref} defaultValue="" /&gt;</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>useEffect cleanup</summary><div class="body">
+<pre>useEffect(() => {
+  const socket = connectWS();
+  const timer = setInterval(poll, 5000);
+  return () => {
+    socket.disconnect();
+    clearInterval(timer);
+  };
+}, []); // prevents memory leaks</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Custom hooks</summary><div class="body">
+<pre>function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    fetch(url)
+      .then(r => r.json())
+      .then(d => { if (!cancelled) setData(d); })
+      .catch(e => { if (!cancelled) setError(e); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [url]);
+
+  return { data, loading, error };
+}</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section id="next">
+  <div class="sec-head"><h2>Part 4 — Next.js</h2><span class="tag">CORE OF YOUR INTERVIEW</span></div>
+
+  <details><summary><span class="chk">✓</span>SSR vs SSG vs ISR vs CSR<span class="must">MUST KNOW</span></summary><div class="body">
+    <div class="say"><em>SAY</em>
+    <b>SSR</b> — page generated on the server on every request. Fresh data, slower. getServerSideProps. Use for dashboards, user-specific, real-time data.<br><br>
+    <b>SSG</b> — page pre-built at build time as static HTML. Fastest. getStaticProps. Use for blogs, marketing, docs.<br><br>
+    <b>ISR</b> — static page that auto-rebuilds after a revalidate interval. Best of both.<br><br>
+    <b>CSR</b> — data fetched in the browser with useEffect. Use for private dashboards where SEO doesn't matter.</div>
+<pre>// SSR
+export async function getServerSideProps(ctx) {
+  const data = await fetchData(ctx.params.id);
+  return { props: { data } };
+}
+
+// SSG + ISR
+export async function getStaticProps() {
+  const data = await fetchData();
+  return { props: { data }, revalidate: 60 };
+}
+
+// Dynamic SSG routes
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return {
+    paths: posts.map(p => ({ params: { id: p.id } })),
+    fallback: 'blocking'
+  };
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>App Router vs Pages Router</summary><div class="body">
+    <div class="say"><em>SAY</em>Pages Router: files in /pages become routes, uses getServerSideProps/getStaticProps. App Router (13+): /app folder, React Server Components by default, persistent layouts, streaming, and async data fetching directly inside components.</div>
+<pre>app/
+  layout.js        // shared layout
+  page.js          // /
+  dashboard/page.js  // /dashboard
+  blog/[slug]/page.js // /blog/:slug
+
+// data fetching = just async components
+export default async function Page() {
+  const data = await fetch(url, {
+    next: { revalidate: 60 }
+  }).then(r => r.json());
+  return &lt;div&gt;{data.title}&lt;/div&gt;;
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Server vs Client Components<span class="must">MUST KNOW</span></summary><div class="body">
+    <div class="say"><em>SAY</em>Server Components (default) render on the server — zero JS to browser, can access the DB directly, but no hooks or events. Client Components need 'use client' — required for state, effects, event handlers. Best practice: server by default, push 'use client' as deep as possible.</div>
+<pre>// Server (default)
+export default async function ProductList() {
+  const products = await db.products.findMany();
+  return products.map(p => &lt;Card key={p.id} product={p} /&gt;);
+}
+
+// Client
+'use client';
+export default function AddToCart({ id }) {
+  const [adding, setAdding] = useState(false);
+  return &lt;button onClick={() => add(id)}&gt;Add&lt;/button&gt;;
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>next/image optimization</summary><div class="body">
+    <div class="say"><em>SAY</em>next/image lazy loads, serves responsive sizes, converts to WebP/AVIF, and prevents layout shift by requiring dimensions. priority prop for above-the-fold images.</div>
+<pre>&lt;Image src="/p.jpg" width={500} height={300}
+       alt="Product" priority /&gt;</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Middleware</summary><div class="body">
+<pre>// middleware.js — runs before request, at edge
+import { NextResponse } from 'next/server';
+
+export function middleware(req) {
+  const token = req.cookies.get('token');
+  if (!token && req.nextUrl.pathname.startsWith('/dashboard')) {
+    return NextResponse.redirect(new URL('/login', req.url));
+  }
+  return NextResponse.next();
+}
+export const config = { matcher: '/dashboard/:path*' };</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>API Routes</summary><div class="body">
+<pre>// app/api/users/route.js
+import { NextResponse } from 'next/server';
+
+export async function GET() {
+  return NextResponse.json(await getUsers());
+}
+export async function POST(request) {
+  const body = await request.json();
+  const user = await createUser(body);
+  return NextResponse.json(user, { status: 201 });
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Routing &amp; special files</summary><div class="body">
+    <ul>
+      <li><b>page.js</b> — route UI · <b>layout.js</b> — shared wrapper</li>
+      <li><b>loading.js</b> — Suspense loading · <b>error.js</b> — error boundary</li>
+      <li><b>[param]</b> — dynamic · <b>[...slug]</b> — catch-all</li>
+    </ul>
+<pre>&lt;Link href="/products/123"&gt;View&lt;/Link&gt;
+const router = useRouter(); // next/navigation
+router.push('/dashboard');</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Caching in App Router</summary><div class="body">
+<pre>fetch(url);                                   // static (SSG-like)
+fetch(url, { next: { revalidate: 3600 } });   // ISR-style
+fetch(url, { cache: 'no-store' });            // dynamic (SSR-like)</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 5 ============ -->
+<section id="rn">
+  <div class="sec-head"><h2>Part 5 — React Native</h2></div>
+
+  <details><summary><span class="chk">✓</span>React vs React Native</summary><div class="body">
+    <div class="say"><em>SAY</em>React renders to the DOM; React Native renders to real native components — View not div, Text not p, FlatList for lists. Styling via StyleSheet objects, navigation via React Navigation.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>FlatList (performant lists)</summary><div class="body">
+<pre>&lt;FlatList
+  data={users}
+  keyExtractor={item => item.id}
+  renderItem={({ item }) => &lt;UserCard user={item} /&gt;}
+  onEndReached={loadMore}      // infinite scroll
+  refreshing={refreshing}
+  onRefresh={handleRefresh}    // pull to refresh
+/&gt;</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Navigation</summary><div class="body">
+<pre>const Stack = createNativeStackNavigator();
+&lt;NavigationContainer&gt;
+  &lt;Stack.Navigator&gt;
+    &lt;Stack.Screen name="Home" component={HomeScreen} /&gt;
+    &lt;Stack.Screen name="Profile" component={ProfileScreen} /&gt;
+  &lt;/Stack.Navigator&gt;
+&lt;/NavigationContainer&gt;
+
+navigation.navigate('Profile', { userId: 123 });
+const { userId } = route.params;</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>RN performance</summary><div class="body">
+    <ul>
+      <li>FlatList over ScrollView+map</li>
+      <li>React.memo + useCallback for list items</li>
+      <li>Image sizing/caching (FastImage), Hermes engine</li>
+      <li>useNativeDriver: true for animations</li>
+    </ul>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Platform-specific code</summary><div class="body">
+<pre>paddingTop: Platform.OS === 'ios' ? 44 : 24,
+...Platform.select({
+  ios: { shadowOpacity: 0.1 },
+  android: { elevation: 4 }
+})</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 6 ============ -->
+<section id="ts">
+  <div class="sec-head"><h2>Part 6 — TypeScript</h2></div>
+
+  <details><summary><span class="chk">✓</span>Why TypeScript?</summary><div class="body">
+    <div class="say"><em>SAY</em>Catches errors at compile time, better IDE support, self-documenting code, scales in teams. All my recent projects are fully TypeScript.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Interface vs Type</summary><div class="body">
+<pre>interface User { name: string; age: number; }
+interface Admin extends User { role: string; }
+
+type ID = string | number;              // unions
+type Status = 'active' | 'inactive';    // literals
+type UserWithStatus = User &amp; { status: Status };</pre>
+    <p>Interfaces for object shapes; types for unions and utilities.</p>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Generics</summary><div class="body">
+<pre>function getFirst&lt;T&gt;(arr: T[]): T | undefined {
+  return arr[0];
+}
+
+interface ApiResponse&lt;T&gt; {
+  data: T; status: number; message: string;
+}
+async function fetchUser(): Promise&lt;ApiResponse&lt;User&gt;&gt; {
+  return (await fetch('/api/user')).json();
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Utility types</summary><div class="body">
+<pre>Partial&lt;User&gt;              // all optional
+Required&lt;User&gt;             // all required
+Pick&lt;User, 'id' | 'name'&gt;  // only these
+Omit&lt;User, 'email'&gt;        // all except
+Readonly&lt;User&gt;             // immutable
+Record&lt;string, User&gt;       // key-value map</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>any vs unknown</summary><div class="body">
+<pre>function process(value: unknown) {
+  if (typeof value === 'string') {
+    value.toUpperCase(); // safe — narrowed
+  }
+}
+// any disables checking entirely — avoid</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 7 ============ -->
+<section id="node">
+  <div class="sec-head"><h2>Part 7 — Node.js &amp; APIs</h2></div>
+
+  <details><summary><span class="chk">✓</span>REST principles &amp; status codes</summary><div class="body">
+    <div class="say"><em>SAY</em>GET read, POST create, PUT full update, PATCH partial, DELETE remove. Stateless, resource-based URLs. Status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 500 Server Error.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Express API with auth middleware</summary><div class="body">
+<pre>app.use(express.json());
+
+const authenticate = (req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch { res.status(401).json({ error: 'Invalid token' }); }
+};
+
+app.get('/api/users', authenticate, async (req, res) => {
+  try { res.json(await User.find()); }
+  catch { res.status(500).json({ error: 'Server error' }); }
+});</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>JWT authentication</summary><div class="body">
+    <div class="say"><em>SAY</em>JWT = header + payload + signature. Server signs a token on login; client sends it in the Authorization header; server verifies the signature. Stateless — no session store.</div>
+<pre>const token = jwt.sign({ userId: u.id }, SECRET, { expiresIn: '1h' });
+const decoded = jwt.verify(token, SECRET);</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>REST vs GraphQL</summary><div class="body">
+    <div class="say"><em>SAY</em>REST: multiple endpoints, fixed shapes, can over/under-fetch, easily cached. GraphQL: single endpoint, client asks exactly what it needs — better for nested data and mobile.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>How you used Redis (real answer)</summary><div class="body">
+    <div class="say"><em>SAY</em>Three ways at Eligarf: caching frequent genealogy searches to cut DB load, session management for the astrology chat, and Redis Streams for background job queues like PDF generation.</div>
+  </div></details>
+</section>
+
+<!-- ============ PART 8 ============ -->
+<section id="code">
+  <div class="sec-head"><h2>Part 8 — Coding Questions</h2><span class="tag">TYPE THESE YOURSELF</span></div>
+
+  <details><summary><span class="chk">✓</span>String &amp; array one-liners</summary><div class="body">
+<pre>// Reverse string
+const reverse = s => s.split('').reverse().join('');
+
+// Palindrome
+const isPal = s => {
+  const c = s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  return c === c.split('').reverse().join('');
+};
+
+// Find duplicates
+const dups = a => [...new Set(a.filter((x,i)=>a.indexOf(x)!==i))];
+
+// Remove duplicates
+const unique = a => [...new Set(a)];
+
+// Flatten
+const flat = a => a.flat(Infinity);
+
+// Max without Math.max
+const max = a => a.reduce((x,y)=> x&gt;y ? x : y);</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Count chars / group by / FizzBuzz</summary><div class="body">
+<pre>// Count character occurrences
+const countChars = s => s.split('').reduce((acc,c)=>{
+  acc[c]=(acc[c]||0)+1; return acc;
+},{});
+
+// Group array of objects by property
+const groupBy = (arr,key) => arr.reduce((acc,item)=>{
+  (acc[item[key]] = acc[item[key]] || []).push(item);
+  return acc;
+},{});
+
+// FizzBuzz
+for (let i=1;i&lt;=100;i++){
+  if (i%15===0) console.log('FizzBuzz');
+  else if (i%3===0) console.log('Fizz');
+  else if (i%5===0) console.log('Buzz');
+  else console.log(i);
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>React Counter (live coding)</summary><div class="body">
+<pre>import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{count}&lt;/h1&gt;
+      &lt;button onClick={() => setCount(c => c+1)}&gt;+&lt;/button&gt;
+      &lt;button onClick={() => setCount(c => c-1)}&gt;-&lt;/button&gt;
+      &lt;button onClick={() => setCount(0)}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Todo App (most common live question)<span class="must">PRACTICE</span></summary><div class="body">
+<pre>import { useState } from 'react';
+
+export default function TodoApp() {
+  const [todos, setTodos] = useState([]);
+  const [input, setInput] = useState('');
+
+  const addTodo = () => {
+    if (!input.trim()) return;
+    setTodos([...todos, { id: Date.now(), text: input, done: false }]);
+    setInput('');
+  };
+  const toggle = id => setTodos(todos.map(t =>
+    t.id === id ? { ...t, done: !t.done } : t));
+  const remove = id => setTodos(todos.filter(t => t.id !== id));
+
+  return (
+    &lt;div&gt;
+      &lt;input value={input}
+        onChange={e => setInput(e.target.value)}
+        onKeyDown={e => e.key === 'Enter' &amp;&amp; addTodo()} /&gt;
+      &lt;button onClick={addTodo}&gt;Add&lt;/button&gt;
+      &lt;ul&gt;
+        {todos.map(t => (
+          &lt;li key={t.id}&gt;
+            &lt;span onClick={() => toggle(t.id)}
+              style={{ textDecoration: t.done ? 'line-through' : 'none' }}&gt;
+              {t.text}
+            &lt;/span&gt;
+            &lt;button onClick={() => remove(t.id)}&gt;Delete&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Fetch &amp; display data (live)<span class="must">PRACTICE</span></summary><div class="body">
+<pre>import { useState, useEffect } from 'react';
+
+export default function UserList() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed');
+        return res.json();
+      })
+      .then(setUsers)
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+  if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+
+  return (
+    &lt;ul&gt;
+      {users.map(u => &lt;li key={u.id}&gt;{u.name} — {u.email}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 9 ============ -->
+<section id="agile">
+  <div class="sec-head"><h2>Part 9 — Agile &amp; Process</h2></div>
+
+  <details><summary><span class="chk">✓</span>How do you work in Agile?</summary><div class="body">
+    <div class="say"><em>SAY</em>2-week sprints at Eligarf. I take part in sprint planning with estimates, daily standups for status and blockers, demos, and retros. I break features into tasks, flag risks early, keep tickets updated.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Code reviews</summary><div class="body">
+    <div class="say"><em>SAY</em>I lead reviews at Eligarf — readability, performance, security, patterns. I give constructive suggestions, not just criticism, and treat feedback on my code as learning.</div>
+  </div></details>
+
+  <details><summary><span class="chk">✓</span>Testing approach</summary><div class="body">
+    <div class="say"><em>SAY</em>Jest + React Testing Library — testing behaviour, not implementation. My device-signal-kit package has 90 Vitest tests with GitHub Actions CI. Critical paths first — user flows, edge cases, error states.</div>
+<pre>test('increments on click', () => {
+  render(&lt;Counter /&gt;);
+  fireEvent.click(screen.getByText('+'));
+  expect(screen.getByText('1')).toBeInTheDocument();
+});</pre>
+  </div></details>
+</section>
+
+<!-- ============ PART 10 ============ -->
+<section id="day">
+  <div class="sec-head"><h2>Part 10 — Interview Day</h2><span class="tag">20 JULY</span></div>
+
+  <div class="checklist">
+    <label><input type="checkbox">Sleep 7+ hours the night before — non-negotiable</label>
+    <label><input type="checkbox">Eat breakfast — your brain needs fuel</label>
+    <label><input type="checkbox">Test Zoom link 30 minutes early (password 884506)</label>
+    <label><input type="checkbox">Quiet room · phone on silent · water bottle ready</label>
+    <label><input type="checkbox">Camera at eye level, light on your face</label>
+    <label><input type="checkbox">Morning: read ONLY Part 1 — nothing else</label>
+    <label><input type="checkbox">NO AI tools during interview — instant disqualification</label>
+  </div>
+
+  <h3 style="margin:22px 0 10px;font-size:17px">During the interview</h3>
+  <ul style="margin-left:22px">
+    <li>Join with a smile: "Good morning, thank you for taking the time."</li>
+    <li>Don't know something? Say: <b>"I haven't worked with that directly, but based on my understanding…"</b> — never fake it.</li>
+    <li>Nervous? Pause, breathe, say "Let me think for a second" — looks thoughtful, not weak.</li>
+    <li>Think out loud while coding — they grade your process.</li>
+    <li>End project answers with the <b>result/impact</b>.</li>
+  </ul>
+
+  <h3 style="margin:22px 0 10px;font-size:17px">3-day study plan</h3>
+  <div class="plan">
+    <div class="day"><b>Jul 17 (today):</b> Part 1 (resume) + Part 2 (JavaScript). Read out loud.</div>
+    <div class="day"><b>Jul 18:</b> Part 3 (React) + Part 4 (Next.js). The core of your interview.</div>
+    <div class="day"><b>Jul 19:</b> Parts 5–8. Type the Todo app and Fetch questions yourself, no looking.</div>
+    <div class="day"><b>Jul 20 morning:</b> Part 1 + the 3 must-knows only. Then stop. Trust your prep.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  You have <b>5 years of real experience</b>. You built real products. These answers just organize what you already know. <b>You are ready.</b>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('details');
+  const totalEl = document.getElementById('total');
+  const progEl = document.querySelector('#progress b');
+  totalEl.textContent = cards.length;
+  let done = 0;
+
+  cards.forEach(card => {
+    const chk = card.querySelector('.chk');
+    if (!chk) return;
+    chk.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.toggle('done');
+      done = document.querySelectorAll('details.done').length;
+      progEl.textContent = done;
+    });
+  });
+</script>
+
+</body>
+</html>
